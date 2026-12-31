@@ -15,7 +15,7 @@ jobs:
 
       - name: Get source and apply patch
         run: |
-          git clone --depth 1 -b v25.12.7 https://github.com/openwrt/openwrt.git
+          git clone --depth 1 -b MF269-FrontLEDs https://github.com/baraniardeshir/openwrt.git
           cd openwrt
           wget -O ../25259.patch https://patch-diff.githubusercontent.com/raw/openwrt/openwrt/pull/25259.patch
           git apply --verbose ../25259.patch
