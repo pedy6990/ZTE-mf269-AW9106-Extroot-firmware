@@ -15,11 +15,15 @@ jobs:
 
       - name: Get source and apply patch
         run: |
-          git clone --depth 1 -b MF269-FrontLEDs https://github.com/baraniardeshir/openwrt.git
+          git clone --depth 1 -b v25.12.7 https://github.com/openwrt/openwrt.git
           cd openwrt
           wget -O ../25259.patch https://patch-diff.githubusercontent.com/raw/openwrt/openwrt/pull/25259.patch
+          DTS=$(find target/linux/qualcommax -name ipq8071-mf269.dts | head -n1)
+          echo "DTS: $DTS"
+          test -n "$DTS"
+          sed -i "s#target/linux/qualcommax/dts/ipq8071-mf269.dts#$DTS#g" ../25259.patch
           git apply --verbose ../25259.patch
-
+          
       - name: Configure
         run: |
           cd openwrt
